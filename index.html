@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="اردو وائس اوور کی تیاری کے لیے سادہ ورک اسپیس۔">
+  <title>Yaqoob Voice Studio</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Yaqoob Voice Studio">
+      <span class="brand-mark" aria-hidden="true">ی</span>
+      <span><strong>Yaqoob</strong><small>VOICE STUDIO</small></span>
+    </a>
+    <span class="save-status"><i></i> یہیں محفوظ ہے</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">آپ کا تخلیقی اسٹوڈیو</p>
+      <h1>اپنے الفاظ کو<br><span>آواز</span> دینے کی تیاری کریں۔</h1>
+      <p class="intro-copy">متن لکھیں، آواز اور زبان منتخب کریں، پھر اپنا بیک گراؤنڈ آڈیو سن کر سیٹ کریں۔</p>
+      <div class="step-line"><span class="step-dot">01</span><span>اسکرپٹ</span><b></b><span class="step-dot muted">02</span><span class="muted-text">آواز</span><b></b><span class="step-dot muted">03</span><span class="muted-text">ایکسپورٹ</span></div>
+    </section>
+
+    <section class="studio-grid" aria-label="وائس اوور ورک اسپیس">
+      <div class="main-column">
+        <article class="card script-card">
+          <div class="card-heading">
+            <div><span class="section-index">01 / اسکرپٹ</span><h2>اپنا متن لکھیں</h2></div>
+            <span class="language-tag">اردو · RTL</span>
+          </div>
+          <label class="sr-only" for="scriptText">اپنا وائس اوور متن لکھیں</label>
+          <textarea id="scriptText" dir="auto" placeholder="یہاں اپنا متن لکھنا شروع کریں…&#10;&#10;آپ اردو، English یا دونوں زبانوں میں لکھ سکتے ہیں۔"></textarea>
+          <div class="text-meta"><span id="wordCount">0 الفاظ</span><button id="clearText" class="text-button" type="button">متن صاف کریں</button></div>
+        </article>
+
+        <article class="card controls-card">
+          <div class="card-heading">
+            <div><span class="section-index">02 / آواز کی ترتیب</span><h2>اپنی آواز منتخب کریں</h2></div>
+            <span class="coming-tag">جلد دستیاب</span>
+          </div>
+          <div class="fields-row">
+            <div class="field">
+              <label for="language">زبان</label>
+              <select id="language"><option value="ur">اردو</option><option value="en">English</option><option value="hi">ہندی</option><option value="ar">عربی</option></select>
+            </div>
+            <div class="field">
+              <label for="voice">آواز کا انداز</label>
+              <select id="voice"><option>قدرتی مردانہ</option><option>قدرتی زنانہ</option><option>پُرجوش</option><option>پُرسکون</option></select>
+            </div>
+          </div>
+          <div class="notice"><span aria-hidden="true">✳</span><p><strong>وائس جنریشن ابھی منسلک نہیں۔</strong><br>یہاں آواز منتخب کر سکتے ہیں؛ آڈیو بنانے کی سہولت بعد کے مرحلے میں آئے گی۔</p></div>
+          <button class="primary-button" type="button" disabled aria-disabled="true"><span>▶</span> آواز بنائیں <small>ابھی دستیاب نہیں</small></button>
+        </article>
+      </div>
+
+      <aside class="side-column">
+        <article class="card preview-card">
+          <div class="card-heading">
+            <div><span class="section-index">03 / پیش منظر</span><h2>آڈیو پیش منظر</h2></div>
+            <span class="live-dot">تیار</span>
+          </div>
+          <div class="preview-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="empty-title" id="previewTitle">آپ کا آڈیو یہاں نظر آئے گا</p>
+          <p class="empty-copy" id="previewHint">آواز بننے کے بعد یہاں سن سکیں گے۔ فی الحال بیک گراؤنڈ آڈیو اپلوڈ کر کے preview کریں۔</p>
+          <audio id="audioPlayer" controls hidden></audio>
+        </article>
+
+        <article class="card music-card">
+          <div class="card-heading">
+            <div><span class="section-index">04 / بیک گراؤنڈ</span><h2>موسیقی شامل کریں</h2></div>
+          </div>
+          <label class="upload-zone" for="musicFile">
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <strong id="uploadTitle">آڈیو فائل منتخب کریں</strong>
+            <small id="uploadHint">MP3, WAV یا OGG · صرف اس ڈیوائس پر</small>
+          </label>
+          <input class="sr-only" id="musicFile" type="file" accept="audio/*">
+          <div class="volume-control">
+            <div class="volume-label"><label for="musicVolume">موسیقی کا حجم</label><output id="musicVolumeValue" for="musicVolume">35%</output></div>
+            <input id="musicVolume" type="range" min="0" max="100" value="35">
+          </div>
+          <div class="volume-control disabled-control">
+            <div class="volume-label"><span>آواز کا حجم</span><output>—</output></div>
+            <input type="range" min="0" max="100" value="80" disabled aria-label="آواز کا حجم، وائس جنریشن کے بعد دستیاب ہوگا">
+            <small>وائس ٹریک بننے کے بعد دستیاب ہوگا</small>
+          </div>
+        </article>
+
+        <article class="export-card">
+          <div class="export-copy"><span class="export-icon" aria-hidden="true">↓</span><div><strong>تیار آڈیو ایکسپورٹ کریں</strong><small>مکسنگ اور پروسیسنگ کے بعد دستیاب ہوگا</small></div></div>
+          <button type="button" disabled aria-disabled="true">ایکسپورٹ</button>
+        </article>
+      </aside>
+    </section>
+    <footer><span>Yaqoob Voice Studio</span><span>پہلا مرحلہ · آڈیو پروسیسنگ ابھی شامل نہیں</span></footer>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>

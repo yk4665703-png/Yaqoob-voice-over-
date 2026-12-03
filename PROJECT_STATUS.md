@@ -3,10 +3,13 @@
 ## Current status
 - Repository connection verified.
 - Default branch: `main`.
-- Mobile-first web app is planned.
-- No API keys or private audio files should be committed to this public repository.
+- First milestone: responsive, mobile-first Urdu-friendly web app/PWA interface.
+- Text-to-speech generation is not connected. Voice and language selectors are interface placeholders.
+- Local background audio can be selected and previewed in the browser; it is not uploaded.
+- Audio mixing and export processing are not implemented; export is unavailable.
+- No API keys, secrets, or private audio files are included in this public repository.
 
 ## Next development steps
-1. Build the responsive user interface.
-2. Add a secure server-side text-to-speech integration.
-3. Add audio upload, mixing, preview, and export.
+1. Add a secure server-side text-to-speech integration.
+2. Implement voice and background audio mixing.
+3. Add processed audio export.
