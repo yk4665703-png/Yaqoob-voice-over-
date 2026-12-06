@@ -1,47 +1,32 @@
-const textArea=document.querySelector("#scriptText");
-const wordCount=document.querySelector("#wordCount");
-const clearButton=document.querySelector("#clearText");
-const musicFile=document.querySelector("#musicFile");
-const player=document.querySelector("#audioPlayer");
-const volume=document.querySelector("#musicVolume");
-const volumeValue=document.querySelector("#musicVolumeValue");
-const uploadTitle=document.querySelector("#uploadTitle");
-const uploadHint=document.querySelector("#uploadHint");
-const previewTitle=document.querySelector("#previewTitle");
-const previewHint=document.querySelector("#previewHint");
-let currentAudioUrl=null;
-
-function countWords(value){
-  const words=value.trim().match(/[\p{L}\p{N}]+(?:['’_-][\p{L}\p{N}]+)*/gu);
-  return words?words.length:0;
-}
-textArea.addEventListener("input",()=>{
-  const count=countWords(textArea.value);
-  wordCount.textContent=count+" "+(count===1?"لفظ":"الفاظ");
-});
-clearButton.addEventListener("click",()=>{
-  textArea.value="";
-  wordCount.textContent="0 الفاظ";
-  textArea.focus();
-});
-volume.addEventListener("input",()=>{
-  const level=Number(volume.value);
-  volumeValue.textContent=level+"%";
-  player.volume=level/100;
-});
-musicFile.addEventListener("change",()=>{
-  const file=musicFile.files&&musicFile.files[0];
-  if(!file)return;
-  if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);
-  currentAudioUrl=URL.createObjectURL(file);
-  player.src=currentAudioUrl;
-  player.volume=Number(volume.value)/100;
-  player.hidden=false;
-  uploadTitle.textContent=file.name;
-  uploadHint.textContent=(file.size/1024/1024).toFixed(1)+" MB · صرف اسی ڈیوائس پر";
-  previewTitle.textContent="آپ کی موسیقی تیار ہے";
-  previewHint.textContent="نیچے پلے دبائیں اور والیوم سلائیڈر سے آواز بدلیں۔";
-});
-if("serviceWorker" in navigator && location.protocol!=="file:"){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
+const API_URL="https://yaqoob-voice-api.yk4665703.workers.dev";
+const textArea=document.querySelector("#scriptText"),wordCount=document.querySelector("#wordCount"),clearButton=document.querySelector("#clearText");
+const generateButton=document.querySelector("#generateVoice"),exportButton=document.querySelector("#exportButton"),musicFile=document.querySelector("#musicFile");
+const musicPlayer=document.querySelector("#musicPlayer"),player=document.querySelector("#audioPlayer"),musicVolume=document.querySelector("#musicVolume"),voiceVolume=document.querySelector("#voiceVolume");
+const musicVolumeValue=document.querySelector("#musicVolumeValue"),voiceVolumeValue=document.querySelector("#voiceVolumeValue"),uploadTitle=document.querySelector("#uploadTitle"),uploadHint=document.querySelector("#uploadHint");
+const previewTitle=document.querySelector("#previewTitle"),previewHint=document.querySelector("#previewHint"),generationStatus=document.querySelector("#generationStatus"),voiceSelect=document.querySelector("#voice");
+let voiceBlob=null,musicBlob=null,currentPreviewUrl=null,currentMusicUrl=null;
+function countWords(value){const words=value.trim().match(/[\p{L}\p{N}]+(?:['’_-][\p{L}\p{N}]+)*/gu);return words?words.length:0}
+function setStatus(message,isError=false){generationStatus.textContent=message;generationStatus.classList.toggle("error",isError)}
+function showPreview(blob,title,hint){if(currentPreviewUrl)URL.revokeObjectURL(currentPreviewUrl);currentPreviewUrl=URL.createObjectURL(blob);player.src=currentPreviewUrl;player.hidden=false;previewTitle.textContent=title;previewHint.textContent=hint}
+textArea.addEventListener("input",()=>{const count=countWords(textArea.value);wordCount.textContent=count+" "+(count===1?"لفظ":"الفاظ")});
+clearButton.addEventListener("click",()=>{textArea.value="";wordCount.textContent="0 الفاظ";textArea.focus()});
+musicVolume.addEventListener("input",()=>{const n=Number(musicVolume.value);musicVolumeValue.textContent=n+"%";musicPlayer.volume=n/100});
+voiceVolume.addEventListener("input",()=>{voiceVolumeValue.textContent=voiceVolume.value+"%"});
+musicFile.addEventListener("change",()=>{const file=musicFile.files&&musicFile.files[0];if(!file)return;musicBlob=file;if(currentMusicUrl)URL.revokeObjectURL(currentMusicUrl);currentMusicUrl=URL.createObjectURL(file);musicPlayer.src=currentMusicUrl;musicPlayer.volume=Number(musicVolume.value)/100;musicPlayer.hidden=false;uploadTitle.textContent=file.name;uploadHint.textContent=(file.size/1024/1024).toFixed(1)+" MB · صرف اسی ڈیوائس پر"});
+generateButton.addEventListener("click",async()=>{const text=textArea.value.trim();if(!text){setStatus("پہلے اپنا متن لکھیں۔",true);textArea.focus();return}if(text.length>4000){setStatus("ایک بار میں زیادہ سے زیادہ 4000 حروف کی آواز بنائیں۔",true);return}
+ const option=voiceSelect.selectedOptions[0];generateButton.disabled=true;setStatus("آواز بن رہی ہے، تھوڑا انتظار کریں…");
+ try{const response=await fetch(API_URL+"/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice:voiceSelect.value,style:option.dataset.style||""})});
+  if(!response.ok){let message="آواز نہیں بن سکی۔ دوبارہ کوشش کریں۔";try{const data=await response.json();if(data.error)message=data.error}catch{}throw new Error(message)}
+  voiceBlob=await response.blob();showPreview(voiceBlob,"آپ کی آواز تیار ہے","پلے دبائیں؛ بیک گراؤنڈ آڈیو ساتھ ملانے کے لیے ڈاؤن لوڈ دبائیں۔");player.volume=Number(voiceVolume.value)/100;exportButton.disabled=false;setStatus("آواز تیار ہے۔ اب اسے سنیں یا بیک گراؤنڈ آڈیو کے ساتھ ڈاؤن لوڈ کریں۔")
+ }catch(error){setStatus(error.message||"سرور سے رابطہ نہیں ہو سکا۔",true)}finally{generateButton.disabled=false}});
+function decodeAudio(context,blob){return blob.arrayBuffer().then(bytes=>context.decodeAudioData(bytes.slice(0)))}
+function encodeWav(buffer){const channels=buffer.numberOfChannels,rate=buffer.sampleRate,frames=buffer.length,dataBytes=frames*channels*2,out=new ArrayBuffer(44+dataBytes),view=new DataView(out);
+ const write=(offset,s)=>{for(let i=0;i<s.length;i++)view.setUint8(offset+i,s.charCodeAt(i))};write(0,"RIFF");view.setUint32(4,36+dataBytes,true);write(8,"WAVE");write(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,rate,true);view.setUint32(28,rate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);write(36,"data");view.setUint32(40,dataBytes,true);
+ const data=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));let offset=44;for(let frame=0;frame<frames;frame++)for(let c=0;c<channels;c++){const sample=Math.max(-1,Math.min(1,data[c][frame]));view.setInt16(offset,sample<0?sample*32768:sample*32767,true);offset+=2}return new Blob([out],{type:"audio/wav"})}
+async function makeMix(){const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC||!OC)throw new Error("اس براؤزر میں آڈیو ملانے کی سہولت نہیں۔");
+ const decoder=new AC();try{const voice=await decodeAudio(decoder,voiceBlob),music=musicBlob?await decodeAudio(decoder,musicBlob):null,rate=24000,frames=Math.ceil(voice.duration*rate),offline=new OC(2,frames,rate);
+ const vs=offline.createBufferSource(),vg=offline.createGain();vs.buffer=voice;vg.gain.value=Number(voiceVolume.value)/100;vs.connect(vg).connect(offline.destination);vs.start(0);
+ if(music){const ms=offline.createBufferSource(),mg=offline.createGain();ms.buffer=music;ms.loop=true;mg.gain.value=Number(musicVolume.value)/100;ms.connect(mg).connect(offline.destination);ms.start(0)}
+ return encodeWav(await offline.startRendering())}finally{await decoder.close()}}
+exportButton.addEventListener("click",async()=>{if(!voiceBlob)return;exportButton.disabled=true;setStatus("آڈیو ملائی جا رہی ہے…");try{const blob=await makeMix();showPreview(blob,"مکس شدہ آڈیو تیار ہے","اب یہاں آپ کی آواز اور منتخب بیک گراؤنڈ آڈیو ایک ساتھ سنائی دیں گے۔");player.volume=1;const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="yaqoob-voice-over.wav";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus("مکس شدہ آڈیو ڈاؤن لوڈ ہو گئی۔")}catch(error){setStatus(error.message||"آڈیو ملانے میں مسئلہ پیش آیا۔",true)}finally{exportButton.disabled=false}});
+if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
