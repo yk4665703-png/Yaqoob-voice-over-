@@ -42,7 +42,7 @@
         <article class="card controls-card">
           <div class="card-heading">
             <div><span class="section-index">02 / آواز کی ترتیب</span><h2>اپنی آواز منتخب کریں</h2></div>
-            <span class="coming-tag">جلد دستیاب</span>
+            <span id="connectionStatus" class="coming-tag">سرور منسلک</span>
           </div>
           <div class="fields-row">
             <div class="field">
@@ -51,11 +51,12 @@
             </div>
             <div class="field">
               <label for="voice">آواز کا انداز</label>
-              <select id="voice"><option>قدرتی مردانہ</option><option>قدرتی زنانہ</option><option>پُرجوش</option><option>پُرسکون</option></select>
+              <select id="voice"><option value="Puck" data-style="قدرتی اور صاف پاکستانی اردو، درمیانی رفتار سے پڑھیں۔">قدرتی مردانہ</option><option value="Kore" data-style="قدرتی اور صاف پاکستانی اردو، درمیانی رفتار سے پڑھیں۔">قدرتی زنانہ</option><option value="Puck" data-style="پُرجوش پاکستانی اردو میں، صاف اور پُراعتماد انداز سے پڑھیں۔">پُرجوش</option><option value="Kore" data-style="پُرسکون پاکستانی اردو میں، نرم اور دھیمی رفتار سے پڑھیں۔">پُرسکون</option></select>
             </div>
           </div>
-          <div class="notice"><span aria-hidden="true">✳</span><p><strong>وائس جنریشن ابھی منسلک نہیں۔</strong><br>یہاں آواز منتخب کر سکتے ہیں؛ آڈیو بنانے کی سہولت بعد کے مرحلے میں آئے گی۔</p></div>
-          <button class="primary-button" type="button" disabled aria-disabled="true"><span>▶</span> آواز بنائیں <small>ابھی دستیاب نہیں</small></button>
+          <div class="notice"><span aria-hidden="true">✳</span><p><strong>آواز Google کی سروس سے بنے گی۔</strong><br>آپ کا متن وہاں بھیجا جائے گا؛ مفت درجے پر Google اسے اپنی سروس بہتر کرنے کے لیے استعمال کر سکتا ہے۔</p></div>
+          <button id="generateVoice" class="primary-button" type="button"><span>▶</span> آواز بنائیں</button>
+          <p id="generationStatus" class="action-status" role="status" aria-live="polite"></p>
         </article>
       </div>
 
@@ -67,7 +68,7 @@
           </div>
           <div class="preview-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <p class="empty-title" id="previewTitle">آپ کا آڈیو یہاں نظر آئے گا</p>
-          <p class="empty-copy" id="previewHint">آواز بننے کے بعد یہاں سن سکیں گے۔ فی الحال بیک گراؤنڈ آڈیو اپلوڈ کر کے preview کریں۔</p>
+          <p class="empty-copy" id="previewHint">آواز بننے کے بعد یہاں سنیں اور مکس شدہ آڈیو ڈاؤن لوڈ کریں۔</p>
           <audio id="audioPlayer" controls hidden></audio>
         </article>
 
@@ -81,24 +82,25 @@
             <small id="uploadHint">MP3, WAV یا OGG · صرف اس ڈیوائس پر</small>
           </label>
           <input class="sr-only" id="musicFile" type="file" accept="audio/*">
+          <audio id="musicPlayer" controls hidden></audio>
           <div class="volume-control">
             <div class="volume-label"><label for="musicVolume">موسیقی کا حجم</label><output id="musicVolumeValue" for="musicVolume">35%</output></div>
             <input id="musicVolume" type="range" min="0" max="100" value="35">
           </div>
           <div class="volume-control disabled-control">
             <div class="volume-label"><span>آواز کا حجم</span><output>—</output></div>
-            <input type="range" min="0" max="100" value="80" disabled aria-label="آواز کا حجم، وائس جنریشن کے بعد دستیاب ہوگا">
-            <small>وائس ٹریک بننے کے بعد دستیاب ہوگا</small>
+            <input id="voiceVolume" type="range" min="0" max="100" value="80" aria-label="آواز کا حجم">
+            <small>مکس شدہ فائل ڈاؤن لوڈ کرتے وقت یہ حجم لاگو ہوگا</small>
           </div>
         </article>
 
         <article class="export-card">
-          <div class="export-copy"><span class="export-icon" aria-hidden="true">↓</span><div><strong>تیار آڈیو ایکسپورٹ کریں</strong><small>مکسنگ اور پروسیسنگ کے بعد دستیاب ہوگا</small></div></div>
-          <button type="button" disabled aria-disabled="true">ایکسپورٹ</button>
+          <div class="export-copy"><span class="export-icon" aria-hidden="true">↓</span><div><strong>تیار آڈیو ڈاؤن لوڈ کریں</strong><small>آپ کی موسیقی اور آواز ایک فائل میں ملیں گی</small></div></div>
+          <button id="exportButton" type="button" disabled>ڈاؤن لوڈ</button>
         </article>
       </aside>
     </section>
-    <footer><span>Yaqoob Voice Studio</span><span>پہلا مرحلہ · آڈیو پروسیسنگ ابھی شامل نہیں</span></footer>
+    <footer><span>Yaqoob Voice Studio</span><span>آواز بنانا اور آڈیو ملانا دستیاب ہے</span></footer>
   </main>
   <script src="./app.js" defer></script>
 </body>
