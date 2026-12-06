@@ -1,22 +1,24 @@
 # Yaqoob Voice Studio
 
-A mobile-first Urdu-friendly voice-over studio interface. The first milestone is a static web app and installable PWA shell.
+A mobile-first Urdu voice-over PWA. The app sends text to a Cloudflare Worker, which calls Gemini text-to-speech while keeping the API key in Cloudflare Secrets.
 
-## Run locally
+## Use
 
-Open `index.html` in a browser, or serve this folder over HTTPS/a local web server to enable offline PWA support.
+- Open the app over HTTPS.
+- Write up to 4,000 characters and choose a voice style.
+- Generate and preview a WAV voice track.
+- Select a background audio file from the device. The file stays in the browser and is not uploaded.
+- Adjust voice and background levels, then download the combined WAV.
 
-## Available in this milestone
+## Setup
 
-- Urdu-friendly right-to-left script editor with a live word count and clear action.
-- Language and voice-style selectors (interface only).
-- Local background audio selection and playback preview, with music volume control.
-- Responsive phone and desktop layouts, web app manifest, and offline app shell.
+1. Deploy `worker.js` as a Cloudflare Worker.
+2. Add a Production secret named `GEMINI_API_KEY` to the Worker.
+3. Keep the app hosted at `https://yk4665703-png.github.io`; the Worker allows requests from this origin.
 
-## Not connected yet
+## Notes
 
-- Text-to-speech generation is not connected. The voice controls are interface placeholders.
-- There is no generated voice track, audio mixing, or export processing yet. Export stays disabled.
-- Selected background audio is only previewed locally in the browser. It is not uploaded or committed.
-
-No API keys, secrets, or private audio are included.
+- Gemini TTS availability and free quotas depend on the Google account and can change.
+- Text is sent to Google's TTS service. On its free tier, Google may use submitted content to improve its products.
+- Audio mixing and WAV encoding run in the user's browser. Selected background audio is not uploaded or committed.
+- No API keys or private audio files are included.
