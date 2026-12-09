@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
-  <meta name="description" content="اردو وائس اوور کی تیاری کے لیے سادہ ورک اسپیس۔">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="Yaqoob Voice Studio — create, preview and mix voiceovers.">
   <title>Yaqoob Voice Studio</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -13,49 +13,57 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="Yaqoob Voice Studio">
-      <span class="brand-mark" aria-hidden="true">ی</span>
+      <span class="brand-mark">Y</span>
       <span><strong>Yaqoob</strong><small>VOICE STUDIO</small></span>
     </a>
-    <span class="save-status"><i></i> یہیں محفوظ ہے</span>
+    <div class="top-actions">
+      <span class="save-status"><i></i> Saved on this device</span>
+      <div class="menu-wrap">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">⋯</button>
+        <div class="menu-popover" id="menuPopover" hidden>
+          <button type="button" id="openHistory">◷ <span>History</span></button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main class="layout">
     <section class="intro">
-      <p class="eyebrow">آپ کا تخلیقی اسٹوڈیو</p>
-      <h1>اپنے الفاظ کو<br><span>آواز</span> دینے کی تیاری کریں۔</h1>
-      <p class="intro-copy">متن لکھیں، آواز اور زبان منتخب کریں، پھر اپنا بیک گراؤنڈ آڈیو سن کر سیٹ کریں۔</p>
-      <div class="step-line"><span class="step-dot">01</span><span>اسکرپٹ</span><b></b><span class="step-dot muted">02</span><span class="muted-text">آواز</span><b></b><span class="step-dot muted">03</span><span class="muted-text">ایکسپورٹ</span></div>
+      <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+      <h1>Turn your words into<br><span>beautiful audio.</span></h1>
+      <p class="intro-copy">Write your script, choose a voice, add background music and create your voiceover.</p>
+      <div class="step-line"><span class="step-dot">01</span><span>Script</span><b></b><span class="step-dot muted">02</span><span class="muted-text">Voice</span><b></b><span class="step-dot muted">03</span><span class="muted-text">Export</span></div>
     </section>
 
-    <section class="studio-grid" aria-label="وائس اوور ورک اسپیس">
+    <section class="studio-grid" aria-label="Voiceover workspace">
       <div class="main-column">
         <article class="card script-card">
           <div class="card-heading">
-            <div><span class="section-index">01 / اسکرپٹ</span><h2>اپنا متن لکھیں</h2></div>
-            <span class="language-tag">اردو · RTL</span>
+            <div><span class="section-index">01 / SCRIPT</span><h2>Write your script</h2></div>
+            <span class="language-tag">MULTI-LANGUAGE</span>
           </div>
-          <label class="sr-only" for="scriptText">اپنا وائس اوور متن لکھیں</label>
-          <textarea id="scriptText" dir="auto" placeholder="یہاں اپنا متن لکھنا شروع کریں…&#10;&#10;آپ اردو، English یا دونوں زبانوں میں لکھ سکتے ہیں۔"></textarea>
-          <div class="text-meta"><span id="wordCount">0 الفاظ</span><button id="clearText" class="text-button" type="button">متن صاف کریں</button></div>
+          <label class="sr-only" for="scriptText">Write your voiceover script</label>
+          <textarea id="scriptText" dir="auto" placeholder="Start writing your script here…&#10;&#10;You can write in Urdu, English or Hindi."></textarea>
+          <div class="text-meta"><span id="wordCount">0 words</span><button id="clearText" class="text-button" type="button">Clear text</button></div>
         </article>
 
         <article class="card controls-card">
           <div class="card-heading">
-            <div><span class="section-index">02 / آواز کی ترتیب</span><h2>اپنی آواز منتخب کریں</h2></div>
-            <span id="connectionStatus" class="coming-tag">سرور منسلک</span>
+            <div><span class="section-index">02 / VOICE SETTINGS</span><h2>Choose your voice</h2></div>
+            <span id="connectionStatus" class="coming-tag">● Server connected</span>
           </div>
           <div class="fields-row">
             <div class="field">
-              <label for="language">زبان</label>
-              <select id="language"><option value="ur">اردو</option><option value="en">English</option><option value="hi">ہندی</option><option value="ar">عربی</option></select>
+              <label for="language">Language</label>
+              <select id="language"><option value="ur">Urdu</option><option value="en">English</option><option value="hi">Hindi</option><option value="ar">Arabic</option></select>
             </div>
             <div class="field">
-              <label for="voice">آواز کا انداز</label>
-              <select id="voice"><option value="Puck" data-style="قدرتی اور صاف پاکستانی اردو، درمیانی رفتار سے پڑھیں۔">قدرتی مردانہ</option><option value="Kore" data-style="قدرتی اور صاف پاکستانی اردو، درمیانی رفتار سے پڑھیں۔">قدرتی زنانہ</option><option value="Puck" data-style="پُرجوش پاکستانی اردو میں، صاف اور پُراعتماد انداز سے پڑھیں۔">پُرجوش</option><option value="Kore" data-style="پُرسکون پاکستانی اردو میں، نرم اور دھیمی رفتار سے پڑھیں۔">پُرسکون</option></select>
+              <label for="voice">Voice style</label>
+              <select id="voice"><option value="Puck" data-style="قدرتی اور صاف پاکستانی اردو، درمیانی رفتار سے پڑھیں۔">Natural Male</option><option value="Kore" data-style="قدرتی اور صاف پاکستانی اردو، درمیانی رفتار سے پڑھیں۔">Natural Female</option><option value="Puck" data-style="پُرجوش پاکستانی اردو میں، صاف اور پُراعتماد انداز سے پڑھیں۔">Energetic</option><option value="Kore" data-style="پُرسکون پاکستانی اردو میں، نرم اور دھیمی رفتار سے پڑھیں۔">Calm</option></select>
             </div>
           </div>
-          <div class="notice"><span aria-hidden="true">✳</span><p><strong>آواز Google کی سروس سے بنے گی۔</strong><br>آپ کا متن وہاں بھیجا جائے گا؛ مفت درجے پر Google اسے اپنی سروس بہتر کرنے کے لیے استعمال کر سکتا ہے۔</p></div>
-          <button id="generateVoice" class="primary-button" type="button"><span>▶</span> آواز بنائیں</button>
+          <div class="notice"><span>✦</span><p><strong>Powered by Google AI</strong><br>Your script is sent to Google to generate speech. Review Google's terms and data-use policy before submitting sensitive text.</p></div>
+          <button id="generateVoice" class="primary-button" type="button"><span>▶</span> Generate Voice</button>
           <p id="generationStatus" class="action-status" role="status" aria-live="polite"></p>
         </article>
       </div>
@@ -63,53 +71,53 @@
       <aside class="side-column">
         <article class="card preview-card">
           <div class="card-heading">
-            <div><span class="section-index">03 / پیش منظر</span><h2>آڈیو پیش منظر</h2></div>
-            <span class="live-dot">تیار</span>
+            <div><span class="section-index">03 / PREVIEW</span><h2>Audio preview</h2></div>
+            <span class="live-dot">Ready</span>
           </div>
           <div class="preview-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <p class="empty-title" id="previewTitle">آپ کا آڈیو یہاں نظر آئے گا</p>
-          <p class="empty-copy" id="previewHint">آواز بننے کے بعد یہاں سنیں اور مکس شدہ آڈیو ڈاؤن لوڈ کریں۔</p>
+          <p class="empty-title" id="previewTitle">Your audio will appear here</p>
+          <p class="empty-copy" id="previewHint">Generate a voiceover to listen to it here.</p>
           <audio id="audioPlayer" controls hidden></audio>
         </article>
 
         <article class="card music-card">
           <div class="card-heading">
-            <div><span class="section-index">04 / بیک گراؤنڈ</span><h2>موسیقی شامل کریں</h2></div>
+            <div><span class="section-index">04 / BACKGROUND AUDIO</span><h2>Add background music</h2></div>
           </div>
           <label class="upload-zone" for="musicFile">
-            <span class="upload-icon" aria-hidden="true">＋</span>
-            <strong id="uploadTitle">آڈیو فائل منتخب کریں</strong>
-            <small id="uploadHint">MP3, WAV یا OGG · صرف اس ڈیوائس پر</small>
+            <span class="upload-icon">＋</span>
+            <strong id="uploadTitle">Choose an audio file</strong>
+            <small id="uploadHint">MP3, WAV or OGG · Stored on this device</small>
           </label>
           <input class="sr-only" id="musicFile" type="file" accept="audio/*">
           <audio id="musicPlayer" controls hidden></audio>
           <div class="volume-control">
-            <div class="volume-label"><label for="musicVolume">موسیقی کا حجم</label><output id="musicVolumeValue" for="musicVolume">35%</output></div>
+            <div class="volume-label"><label for="musicVolume">Music volume</label><output id="musicVolumeValue" for="musicVolume">35%</output></div>
             <input id="musicVolume" type="range" min="0" max="100" value="35">
           </div>
           <div class="volume-control disabled-control">
-            <div class="volume-label"><span>آواز کا حجم</span><output>—</output></div>
-            <input id="voiceVolume" type="range" min="0" max="100" value="80" aria-label="آواز کا حجم">
-            <small>مکس شدہ فائل ڈاؤن لوڈ کرتے وقت یہ حجم لاگو ہوگا</small>
+            <div class="volume-label"><label for="voiceVolume">Voice volume</label><output id="voiceVolumeValue" for="voiceVolume">80%</output></div>
+            <input id="voiceVolume" type="range" min="0" max="100" value="80">
+            <small>Applied when you export the mixed audio.</small>
           </div>
         </article>
 
         <article class="export-card">
-          <div class="export-copy"><span class="export-icon" aria-hidden="true">↓</span><div><strong>تیار آڈیو ڈاؤن لوڈ کریں</strong><small>آپ کی موسیقی اور آواز ایک فائل میں ملیں گی</small></div></div>
-          <button id="exportButton" type="button" disabled>ڈاؤن لوڈ</button>
-        </article>
-        <article class="card history-card">
-          <div class="card-heading">
-            <div><span class="section-index">05 / محفوظ فائلیں</span><h2>آڈیو کی تاریخ</h2></div>
-            <span id="historyCount" class="language-tag">0</span>
-          </div>
-          <p class="history-note">آخری 20 آڈیوز اسی ڈیوائس اور براؤزر میں محفوظ رہیں گی۔</p>
-          <div id="historyList" class="history-list" aria-live="polite"></div>
+          <div class="export-copy"><span class="export-icon">↓</span><div><strong>Export your voiceover</strong><small>Combine your voice and background music</small></div></div>
+          <button id="exportButton" type="button" disabled>Download</button>
         </article>
       </aside>
     </section>
-    <footer><span>Yaqoob Voice Studio</span><span>آواز بنانا اور آڈیو ملانا دستیاب ہے</span></footer>
+    <footer><span>Yaqoob Voice Studio</span><span>Made for your creative workflow</span></footer>
   </main>
+
+  <div class="modal-backdrop" id="historyModal" hidden>
+    <section class="history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <div class="modal-heading"><div><span class="section-index">YOUR LIBRARY</span><h2 id="historyTitle">Audio history <span id="historyCount" class="history-count">0</span></h2></div><button id="closeHistory" class="close-button" type="button" aria-label="Close history">×</button></div>
+      <p class="history-note">Your latest 20 audio files are stored in this browser on this device.</p>
+      <div id="historyList" class="history-list" aria-live="polite"></div>
+    </section>
+  </div>
   <script src="./app.js" defer></script>
 </body>
 </html>
