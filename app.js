@@ -63,3 +63,16 @@ closeHistoryButton.addEventListener("click",closeHistoryModal);
 historyModal.addEventListener("click",event=>{if(event.target===historyModal)closeHistoryModal()});
 document.addEventListener("click",event=>{if(!event.target.closest(".menu-wrap"))closeMenu()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeMenu();if(!historyModal.hidden)closeHistoryModal()}});
+
+// Gentle water-like click ripple on informational cards.
+document.addEventListener("pointerdown",event=>{
+  const card=event.target.closest(".info-card,.tip-panel,.use-case-grid>div,.background-audio-info-card");
+  if(!card||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const rect=card.getBoundingClientRect();
+  const ripple=document.createElement("span");
+  ripple.className="card-ripple";
+  ripple.style.left=(event.clientX-rect.left)+"px";
+  ripple.style.top=(event.clientY-rect.top)+"px";
+  card.appendChild(ripple);
+  ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
+});
