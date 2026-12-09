@@ -1,5 +1,5 @@
-const CACHE_NAME="yaqoob-voice-studio-v5";
-const APP_FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
+const CACHE_NAME="voxora-v6";
+const APP_FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg","./Gemini_Generated_Image_mjmnnkmjmnnkmjmn.jpeg"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)));
   self.skipWaiting();
