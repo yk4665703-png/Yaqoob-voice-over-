@@ -34,3 +34,21 @@
 .legal-link-button{display:inline-block;padding:11px 16px;border-radius:9px;background:#7668df;color:white!important;text-decoration:none;font-weight:600}
 .legal-footer{max-width:900px;margin:0 auto;padding:18px 24px 32px;border-top:1px solid #252b42;color:#78839f;font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:600px){.site-nav{gap:10px}.site-nav a{font-size:10px}.legal-layout{padding:30px 15px 20px}.legal-card{padding:22px 18px}.site-footer,.legal-footer{align-items:flex-start;flex-direction:column}.site-footer nav,.legal-footer nav{gap:11px}}
+
+/* Helpful studio content and user guide */
+.content-section{margin-top:34px;padding:30px 0 8px;border-top:1px solid #252b42}
+.content-heading{max-width:720px;margin-bottom:20px}
+.content-heading h2,.content-split h2,.use-cases h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.6px;margin:9px 0}
+.content-heading>p:last-child,.content-split p,.use-cases p{color:var(--muted);font-size:12px;line-height:1.9}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.info-card,.tip-panel,.use-case-grid>div{background:linear-gradient(145deg,#1a2035,#151a2c);border:1px solid var(--line);border-radius:14px;padding:19px}
+.info-number{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#302c59;color:#c6beff;font-size:11px;font-weight:700}
+.info-card h3,.tip-panel h3,.use-case-grid h3{font-size:14px;margin:13px 0 8px}
+.info-card p,.tip-panel li,.use-case-grid p{font-size:11px;line-height:1.85;color:#aeb8d0}
+.content-split{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start;margin:28px 0}
+.tip-panel{background:#1c2238}.tip-panel h3{margin-top:0}.tip-panel ul{padding-left:18px;margin-bottom:0}
+.use-cases{margin-top:26px}.use-case-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:15px}
+.use-case-grid>div{padding:16px}.use-case-grid h3{margin-top:0}.guide-link-row{margin:24px 0 0;padding:16px 18px;border:1px solid #34385e;border-radius:12px;background:#202344;color:#c4c9dc;font-size:12px}
+.guide-link-row a,.guide-card a{color:#c1b5ff}.guide-card h3{font-size:14px;margin:18px 0 6px;color:#e8eaff}.guide-cta{margin:25px 0}
+@media(max-width:760px){.info-grid{grid-template-columns:1fr}.content-split{grid-template-columns:1fr;gap:12px}.use-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-section{margin-top:26px;padding-top:24px}}
+@media(max-width:420px){.use-case-grid{grid-template-columns:1fr}}
