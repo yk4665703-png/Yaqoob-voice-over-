@@ -64,3 +64,17 @@
 @media(max-width:760px){.top-actions{gap:10px}.guide-top-link{padding:8px 10px;font-size:10px}.info-grid{grid-template-columns:1fr}}
 @media(max-width:370px){.guide-top-link{padding:7px 8px;font-size:9px}.top-actions{gap:7px}}
 @media(prefers-reduced-motion:reduce){.guide-top-link,.info-card,.tip-panel,.use-case-grid>div{transition:none}.guide-top-link:hover,.info-card:hover,.tip-panel:hover,.use-case-grid>div:hover{transform:none}}
+
+/* Dedicated background-audio feature panel */
+.background-audio-info-card{position:relative;isolation:isolate;overflow:hidden;display:flex;gap:20px;align-items:flex-start;min-width:0;padding:24px;border:1px solid #45446f;border-radius:18px;background:radial-gradient(ellipse at 10% 0%,#49417d55,transparent 52%),linear-gradient(135deg,#202744 0%,#171d32 58%,#252044 100%);box-shadow:0 12px 32px #05081755;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.background-audio-info-card:hover{transform:translateY(-5px) scale(1.018);border-color:#8e82e7;box-shadow:0 18px 38px #080b1b88}
+.audio-card-icon{flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;border:1px solid #8276d5;border-radius:16px;background:linear-gradient(145deg,#6558bd,#34345f);color:#fff;font-size:27px;box-shadow:0 7px 20px #6255c555}
+.audio-card-copy{min-width:0}.audio-card-copy h2{font-size:clamp(21px,2.5vw,28px);letter-spacing:-.6px;margin:8px 0 12px}.audio-card-copy p:not(.eyebrow){font-size:12px;line-height:1.9;color:#b8c2da;margin:0 0 10px}
+.audio-card-tag{display:inline-flex;margin-top:8px;padding:7px 10px;border:1px solid #48466f;border-radius:8px;background:#171c32;color:#c8c0ff;font-size:9px;letter-spacing:1px;font-weight:700}
+.content-split{grid-template-columns:minmax(0,1.45fr) minmax(220px,.75fr);gap:16px}
+.tip-panel{height:100%;box-sizing:border-box}
+@media(max-width:760px){.content-split{grid-template-columns:1fr}.background-audio-info-card{padding:20px 17px;gap:14px}.audio-card-icon{width:44px;height:44px;flex-basis:44px;border-radius:13px;font-size:23px}}
+/* Soft water-ripple feedback when a feature card is clicked or tapped */
+.card-ripple{position:absolute;z-index:3;pointer-events:none;border-radius:50%;width:18px;height:18px;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,rgba(184,213,255,.34) 0%,rgba(128,157,255,.2) 42%,rgba(128,157,255,0) 72%);animation:card-water-ripple .72s ease-out forwards}
+@keyframes card-water-ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.9}100%{transform:translate(-50%,-50%) scale(15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.background-audio-info-card{transition:none}.background-audio-info-card:hover{transform:none}.card-ripple{display:none}}
