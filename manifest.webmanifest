@@ -1,15 +1,20 @@
 {
-  "name": "Yaqoob Voice Studio",
-  "short_name": "Voice Studio",
-  "description": "اردو وائس اوور کی تیاری کے لیے سادہ ورک اسپیس۔",
-  "lang": "ur",
-  "dir": "rtl",
+  "name": "VOXORA — AI Voiceover Studio",
+  "short_name": "VOXORA",
+  "description": "Create, preview and mix AI voiceovers.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f4ef",
-  "theme_color": "#f5f4ef",
+  "background_color": "#0d1020",
+  "theme_color": "#101426",
   "icons": [
-    { "src": "./Gemini_Generated_Image_mjmnnkmjmnnkmjmn.jpeg", "sizes": "any", "type": "image/jpeg", "purpose": "any" }
+    {
+      "src": "./Gemini_Generated_Image_mjmnnkmjmnnkmjmn.jpeg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
   ]
 }
