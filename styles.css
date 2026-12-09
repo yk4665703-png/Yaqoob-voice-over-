@@ -52,3 +52,15 @@
 .guide-link-row a,.guide-card a{color:#c1b5ff}.guide-card h3{font-size:14px;margin:18px 0 6px;color:#e8eaff}.guide-cta{margin:25px 0}
 @media(max-width:760px){.info-grid{grid-template-columns:1fr}.content-split{grid-template-columns:1fr;gap:12px}.use-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-section{margin-top:26px;padding-top:24px}}
 @media(max-width:420px){.use-case-grid{grid-template-columns:1fr}}
+
+/* Refined information cards with a gentle hover lift */
+.top-actions{gap:18px}
+.guide-top-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border:1px solid #46416f;border-radius:10px;background:linear-gradient(120deg,#282747,#202b40);color:#d5ceff;text-decoration:none;font-size:11px;font-weight:600;transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.guide-top-link:hover{transform:translateY(-2px) scale(1.04);background:linear-gradient(120deg,#39345f,#263c4c);border-color:#8f83e9;box-shadow:0 7px 18px #7769df30}
+.info-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.info-card,.tip-panel,.use-case-grid>div{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease;transform-origin:center}
+.info-card:hover,.tip-panel:hover,.use-case-grid>div:hover,.info-card:focus-within,.tip-panel:focus-within,.use-case-grid>div:focus-within{transform:translateY(-5px) scale(1.025);border-color:#756bd0;box-shadow:0 13px 28px #080b1b75;background:linear-gradient(145deg,#222944,#1b2037)}
+@media(max-width:1000px){.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top-actions{gap:10px}.guide-top-link{padding:8px 10px;font-size:10px}.info-grid{grid-template-columns:1fr}}
+@media(max-width:370px){.guide-top-link{padding:7px 8px;font-size:9px}.top-actions{gap:7px}}
+@media(prefers-reduced-motion:reduce){.guide-top-link,.info-card,.tip-panel,.use-case-grid>div{transition:none}.guide-top-link:hover,.info-card:hover,.tip-panel:hover,.use-case-grid>div:hover{transform:none}}
