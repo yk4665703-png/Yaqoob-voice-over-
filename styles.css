@@ -5,3 +5,14 @@
 @media(max-width:370px){.intro h1{font-size:30px}.fields-row{gap:8px}.card{padding:16px 13px}.language-tag{font-size:8px;padding:5px 7px}.export-copy small{max-width:170px}.layout footer{flex-direction:column;gap:5px}.save-status{font-size:9px}}
 
 .export-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}.export-actions button{white-space:nowrap}.export-actions .play-export-button{border:1px solid #62658b;border-radius:8px;background:#252b46;color:#e2e0ff;padding:9px 12px;font:600 10px var(--font);cursor:pointer}.export-actions .play-export-button:disabled{opacity:.45;cursor:not-allowed}.export-actions .play-export-button:not(:disabled):hover{background:#34345e}@media(max-width:420px){.export-card{align-items:flex-start;flex-wrap:wrap}.export-copy{flex:1 1 100%}.export-actions{width:100%;justify-content:flex-end}}
+
+
+/* Keep preview and download actions together in the audio preview card. */
+.preview-actions{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 2px;}
+.preview-actions button{min-width:112px;border:1px solid #62658b;border-radius:9px;padding:11px 18px;font:600 11px var(--font);white-space:nowrap;cursor:pointer;}
+.preview-actions .play-export-button{background:#252b46;color:#e2e0ff;}
+.preview-actions .play-export-button:not(:disabled):hover{background:#34345e;}
+.preview-actions button:not(:disabled):not(.play-export-button){background:#7668df;color:#fff;border-color:#7668df;}
+.preview-actions button:not(:disabled):not(.play-export-button):hover{background:#8b7cf2;}
+.preview-actions button:disabled{opacity:.45;cursor:not-allowed;}
+@media(max-width:370px){.preview-actions{gap:7px}.preview-actions button{min-width:0;flex:1;padding:10px 12px}}
