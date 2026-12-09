@@ -6,7 +6,7 @@ const musicPlayer=document.querySelector("#musicPlayer"),player=document.querySe
 const musicVolumeValue=document.querySelector("#musicVolumeValue"),voiceVolumeValue=document.querySelector("#voiceVolumeValue"),uploadTitle=document.querySelector("#uploadTitle"),uploadHint=document.querySelector("#uploadHint");
 const previewTitle=document.querySelector("#previewTitle"),previewHint=document.querySelector("#previewHint"),generationStatus=document.querySelector("#generationStatus"),voiceSelect=document.querySelector("#voice");
 const historyList=document.querySelector("#historyList"),historyCount=document.querySelector("#historyCount");
-let voiceBlob=null,musicBlob=null,currentPreviewUrl=null,currentMusicUrl=null,historyItems=[];
+let voiceBlob=null,musicBlob=null,currentPreviewUrl=null,currentMusicUrl=null,historyItems=[],previewMixToken=0;
 function countWords(value){const words=value.trim().match(/[\p{L}\p{N}]+(?:['’_-][\p{L}\p{N}]+)*/gu);return words?words.length:0}
 function setStatus(message,isError=false){generationStatus.textContent=message;generationStatus.classList.toggle("error",isError)}
 function showPreview(blob,title,hint){if(currentPreviewUrl)URL.revokeObjectURL(currentPreviewUrl);currentPreviewUrl=URL.createObjectURL(blob);player.src=currentPreviewUrl;player.hidden=true;previewPlayButton.disabled=false;previewPlayButton.textContent="▶ Play";previewTitle.textContent=title;previewHint.textContent=hint}
@@ -26,19 +26,41 @@ player.addEventListener("ended",()=>{previewPlayButton.textContent="▶ Replay"}
 textArea.addEventListener("input",()=>{const count=countWords(textArea.value);wordCount.textContent=count+" "+(count===1?"لفظ":"الفاظ")});
 clearButton.addEventListener("click",()=>{textArea.value="";wordCount.textContent="0 الفاظ";textArea.focus()});
 musicVolume.addEventListener("input",()=>{const n=Number(musicVolume.value);musicVolumeValue.textContent=n+"%";musicPlayer.volume=n/100});
+musicVolume.addEventListener("change",()=>{if(voiceBlob&&musicBlob)refreshMixedPreview()});
 voiceVolume.addEventListener("input",()=>{voiceVolumeValue.textContent=voiceVolume.value+"%"});
-musicFile.addEventListener("change",()=>{const file=musicFile.files&&musicFile.files[0];if(!file)return;musicBlob=file;if(currentMusicUrl)URL.revokeObjectURL(currentMusicUrl);currentMusicUrl=URL.createObjectURL(file);musicPlayer.src=currentMusicUrl;musicPlayer.volume=Number(musicVolume.value)/100;musicPlayer.hidden=false;uploadTitle.textContent=file.name;uploadHint.textContent=(file.size/1024/1024).toFixed(1)+" MB · صرف اسی ڈیوائس پر"});
+voiceVolume.addEventListener("change",()=>{if(voiceBlob)refreshMixedPreview()});
+musicFile.addEventListener("change",()=>{const file=musicFile.files&&musicFile.files[0];if(!file)return;musicBlob=file;if(currentMusicUrl)URL.revokeObjectURL(currentMusicUrl);currentMusicUrl=URL.createObjectURL(file);musicPlayer.src=currentMusicUrl;musicPlayer.volume=Number(musicVolume.value)/100;musicPlayer.hidden=false;uploadTitle.textContent=file.name;uploadHint.textContent=(file.size/1024/1024).toFixed(1)+" MB · صرف اسی ڈیوائس پر";if(voiceBlob)refreshMixedPreview();else setStatus("Background audio selected. Generate your voice to mix both tracks.");});
 generateButton.addEventListener("click",async()=>{const text=textArea.value.trim();if(!text){setStatus("Please enter your script first.",true);textArea.focus();return}if(text.length>4000){setStatus("Please keep each script under 4,000 characters.",true);return}
  const option=voiceSelect.selectedOptions[0];generateButton.disabled=true;setStatus("Generating your voice…");
  try{const response=await fetch(API_URL+"/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice:voiceSelect.value,style:option.dataset.style||""})});
   if(!response.ok){let message="Voice generation failed. Please try again.";try{const data=await response.json();if(data.error)message=data.error}catch{}throw new Error(message)}
   voiceBlob=await response.blob();const voiceTitle="آواز · "+text.replace(/\s+/g," ").slice(0,34);showPreview(voiceBlob,"Your voice is ready","Press play to preview it. Add background audio and select Download to mix.");player.volume=Number(voiceVolume.value)/100;exportButton.disabled=false;
   try{await saveHistory(voiceBlob,voiceTitle,"voice");await renderHistory();setStatus("Voice generated and saved to history.")}catch{setStatus("Voice generated, but could not be saved to history. Please download it.",true)}
+  if(musicBlob)await refreshMixedPreview();
  }catch(error){setStatus(error.message||"Could not connect to the server.",true)}finally{generateButton.disabled=false}});
 function decodeAudio(context,blob){return blob.arrayBuffer().then(bytes=>context.decodeAudioData(bytes.slice(0)))}
 function encodeWav(buffer){const channels=buffer.numberOfChannels,rate=buffer.sampleRate,frames=buffer.length,dataBytes=frames*channels*2,out=new ArrayBuffer(44+dataBytes),view=new DataView(out);
  const write=(offset,s)=>{for(let i=0;i<s.length;i++)view.setUint8(offset+i,s.charCodeAt(i))};write(0,"RIFF");view.setUint32(4,36+dataBytes,true);write(8,"WAVE");write(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,rate,true);view.setUint32(28,rate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);write(36,"data");view.setUint32(40,dataBytes,true);
  const data=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));let offset=44;for(let frame=0;frame<frames;frame++)for(let c=0;c<channels;c++){const sample=Math.max(-1,Math.min(1,data[c][frame]));view.setInt16(offset,sample<0?sample*32768:sample*32767,true);offset+=2}return new Blob([out],{type:"audio/wav"})}
+async function refreshMixedPreview(){
+ if(!voiceBlob)return;
+ const token=++previewMixToken;
+ exportButton.disabled=true;
+ try{
+  const mixed=await makeMix();
+  if(token!==previewMixToken)return;
+  showPreview(mixed,"Your voice + background music are ready","Both tracks are mixed. Listen to the result, adjust volumes if needed, then download.");
+  player.volume=1;
+  setStatus("Voice and background music are mixed. Preview the result, then download.");
+ }catch(error){
+  if(token!==previewMixToken)return;
+  showPreview(voiceBlob,"Your voice is ready","Background audio could not be mixed. Check the selected audio file and try again.");
+  player.volume=Number(voiceVolume.value)/100;
+  setStatus(error.message||"Could not mix background audio. Please try another audio file.",true);
+ }finally{
+  if(token===previewMixToken)exportButton.disabled=false;
+ }
+}
 async function makeMix(){const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC||!OC)throw new Error("Audio mixing is not supported in this browser.");
  const decoder=new AC();try{const voice=await decodeAudio(decoder,voiceBlob),music=musicBlob?await decodeAudio(decoder,musicBlob):null,rate=24000,frames=Math.ceil(voice.duration*rate),offline=new OC(2,frames,rate);
  const vs=offline.createBufferSource(),vg=offline.createGain();vs.buffer=voice;vg.gain.value=Number(voiceVolume.value)/100;vs.connect(vg).connect(offline.destination);vs.start(0);
