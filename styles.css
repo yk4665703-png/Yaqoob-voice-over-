@@ -16,3 +16,21 @@
 .preview-actions button:not(:disabled):not(.play-export-button):hover{background:#8b7cf2;}
 .preview-actions button:disabled{opacity:.45;cursor:not-allowed;}
 @media(max-width:370px){.preview-actions{gap:7px}.preview-actions button{min-width:0;flex:1;padding:10px 12px}}
+
+
+/* VOXORA information and legal pages */
+.site-nav{display:flex;align-items:center;gap:18px}
+.site-nav a,.site-footer a,.legal-footer a{color:#aeb8d0;text-decoration:none;font-size:11px}
+.site-nav a:hover,.site-footer a:hover,.legal-footer a:hover{color:#c2b7ff}
+.site-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #252b42;margin-top:30px;padding-top:17px;color:#78839f;font-size:10px}
+.site-footer nav,.legal-footer nav{display:flex;gap:14px;flex-wrap:wrap}
+.legal-layout{max-width:900px;margin:0 auto;padding:48px 24px 28px;min-height:65vh}
+.legal-card{background:linear-gradient(145deg,#1a2035,#151a2c);border:1px solid var(--line);border-radius:17px;padding:clamp(22px,4vw,40px);box-shadow:0 12px 30px #00000018}
+.legal-card h1{font-size:clamp(30px,5vw,42px);margin:12px 0 24px;letter-spacing:-1px}
+.legal-card h2{font-size:17px;margin:28px 0 9px;color:#e8eaff}
+.legal-card p,.legal-card li{color:#b3bdd4;font-size:13px;line-height:1.9}
+.legal-card ul{padding-left:22px}
+.legal-card a{color:#b9adff}
+.legal-link-button{display:inline-block;padding:11px 16px;border-radius:9px;background:#7668df;color:white!important;text-decoration:none;font-weight:600}
+.legal-footer{max-width:900px;margin:0 auto;padding:18px 24px 32px;border-top:1px solid #252b42;color:#78839f;font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){.site-nav{gap:10px}.site-nav a{font-size:10px}.legal-layout{padding:30px 15px 20px}.legal-card{padding:22px 18px}.site-footer,.legal-footer{align-items:flex-start;flex-direction:column}.site-footer nav,.legal-footer nav{gap:11px}}
