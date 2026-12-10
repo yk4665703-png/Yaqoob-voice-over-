@@ -6,6 +6,9 @@ const musicPlayer=document.querySelector("#musicPlayer"),player=document.querySe
 const musicVolumeValue=document.querySelector("#musicVolumeValue"),voiceVolumeValue=document.querySelector("#voiceVolumeValue"),uploadTitle=document.querySelector("#uploadTitle"),uploadHint=document.querySelector("#uploadHint");
 const previewTitle=document.querySelector("#previewTitle"),previewHint=document.querySelector("#previewHint"),generationStatus=document.querySelector("#generationStatus"),voiceSelect=document.querySelector("#voice");
 const historyList=document.querySelector("#historyList"),historyCount=document.querySelector("#historyCount");
+const previewVoiceButton=document.querySelector("#previewVoiceButton"),voiceSampleStatus=document.querySelector("#voiceSampleStatus"),voiceSamplePlayer=document.querySelector("#voiceSamplePlayer");
+const voiceSampleCache=new Map();
+let currentSampleUrl=null;
 let voiceBlob=null,musicBlob=null,currentPreviewUrl=null,currentMusicUrl=null,historyItems=[],previewMixToken=0;
 function countWords(value){const words=value.trim().match(/[\p{L}\p{N}]+(?:['’_-][\p{L}\p{N}]+)*/gu);return words?words.length:0}
 function setStatus(message,isError=false){generationStatus.textContent=message;generationStatus.classList.toggle("error",isError)}
@@ -19,6 +22,50 @@ function makeHistoryButton(label,action,id){const button=document.createElement(
 async function renderHistory(){try{const items=await getHistory();historyItems=items;historyCount.textContent=String(items.length);historyList.replaceChildren();if(!items.length){const empty=document.createElement("p");empty.className="history-empty";empty.textContent="No audio saved yet. Your generated voiceovers will appear here.";historyList.append(empty);return}
  for(const item of items){const row=document.createElement("div");row.className="history-item";const info=document.createElement("div");info.className="history-info";const title=document.createElement("strong");title.textContent=item.title;const meta=document.createElement("small");meta.textContent=(item.kind==="mix"?"Mixed audio":"Voice only")+" · "+new Date(item.createdAt).toLocaleString("en-US");info.append(title,meta);const actions=document.createElement("div");actions.className="history-actions";actions.append(makeHistoryButton("Play","play",item.id),makeHistoryButton("Download","download",item.id),makeHistoryButton("Delete","delete",item.id));row.append(info,actions);historyList.append(row)}
  }catch{historyCount.textContent="—";historyList.replaceChildren();const failed=document.createElement("p");failed.className="history-empty";failed.textContent="Audio history could not be opened in this browser.";historyList.append(failed)}}
+async function previewSelectedVoice(){
+ const voice=voiceSelect.value,option=voiceSelect.selectedOptions[0],language=document.querySelector("#language").value;
+ const samples={
+  ur:"السلام علیکم! یہ ووکسورا کی آواز کا مختصر نمونہ ہے۔ آپ اپنی پسند کی آواز منتخب کرنے سے پہلے اسے سن سکتے ہیں۔",
+  en:"Hello! This is a short VOXORA voice sample. Listen to the selected voice before creating your voiceover.",
+  hi:"नमस्कार! यह VOXORA की आवाज़ का एक छोटा नमूना है। अपनी पसंद की आवाज़ चुनने से पहले इसे सुनिए।",
+  ar:"مرحباً! هذه عينة صوتية قصيرة من فوكسورا. استمع إلى الصوت قبل اختياره لإنشاء التعليق الصوتي."
+ };
+ const key=voice+"-"+language;
+ previewVoiceButton.disabled=true;
+ previewVoiceButton.textContent="Preparing sample…";
+ voiceSampleStatus.textContent="Generating a short sample for "+option.textContent.trim()+"…";
+ try{
+  let blob=voiceSampleCache.get(key);
+  if(!blob){
+   const response=await fetch(API_URL+"/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:samples[language]||samples.ur,voice,style:option.dataset.style||"صاف، قدرتی انداز میں پڑھیں۔"})});
+   if(!response.ok){let message="Could not generate this voice sample.";try{const data=await response.json();if(data.error)message=data.error}catch{}throw new Error(message)}
+   blob=await response.blob();
+   if(!blob.size)throw new Error("The voice sample was empty.");
+   voiceSampleCache.set(key,blob);
+  }
+  if(currentSampleUrl)URL.revokeObjectURL(currentSampleUrl);
+  currentSampleUrl=URL.createObjectURL(blob);
+  voiceSamplePlayer.src=currentSampleUrl;
+  await voiceSamplePlayer.play();
+  voiceSampleStatus.textContent="Playing sample: "+option.textContent.trim();
+ }catch(error){
+  voiceSampleStatus.textContent=error.message||"Voice sample could not be played. Please try again.";
+ }finally{
+  previewVoiceButton.disabled=false;
+  previewVoiceButton.textContent="▶ Preview selected voice";
+ }
+}
+previewVoiceButton.addEventListener("click",previewSelectedVoice);
+voiceSelect.addEventListener("change",()=>{
+ if(!voiceSamplePlayer.paused)voiceSamplePlayer.pause();
+ voiceSampleStatus.textContent="Selected: "+voiceSelect.selectedOptions[0].textContent.trim()+". Press Preview selected voice to listen.";
+});
+document.querySelector("#language").addEventListener("change",()=>{
+ if(!voiceSamplePlayer.paused)voiceSamplePlayer.pause();
+ voiceSampleStatus.textContent="Language changed. Preview the selected voice in the new language.";
+});
+voiceSamplePlayer.addEventListener("ended",()=>{voiceSampleStatus.textContent="Sample finished. Select another voice or play this one again."});
+
 previewPlayButton.addEventListener("click",async()=>{if(!player.src)return;if(player.paused){try{await player.play()}catch{setStatus("Could not play this audio. Please try again.",true)}}else{player.pause()}});
 player.addEventListener("play",()=>{previewPlayButton.textContent="Ⅱ Pause"});
 player.addEventListener("pause",()=>{previewPlayButton.textContent="▶ Play"});
