@@ -96,6 +96,9 @@
                       <option value="Zephyr" data-style="روشن، ہلکے اور خوشگوار انداز میں پاکستانی اردو پڑھیں۔">Zephyr — Bright</option>
                     </optgroup>
                   </select>
+              <button id="previewVoiceButton" class="voice-sample-button" type="button">▶ Preview selected voice</button>
+              <p id="voiceSampleStatus" class="voice-sample-status" role="status" aria-live="polite">Select any voice and listen to a short sample before generating your script.</p>
+              <audio id="voiceSamplePlayer" preload="none" hidden></audio>
             </div>
           </div>
           <div class="notice"><span>✦</span><p><strong>Powered by Google AI</strong><br>Your script is sent to Google to generate speech. Review Google's terms and data-use policy before submitting sensitive text.</p></div>
