@@ -99,3 +99,9 @@
 .extra-note h3{margin-top:0}
 @media(max-width:760px){.extra-content-grid{grid-template-columns:1fr}.extra-content-section{margin-top:26px;padding-top:24px}}
 @media(prefers-reduced-motion:reduce){.extra-content-card{transition:none}.extra-content-card:hover{transform:none}}
+
+/* Voice audition controls */
+.voice-sample-button{width:100%;margin-top:10px;min-height:39px;border:1px solid #655caa;border-radius:9px;background:linear-gradient(110deg,#302c59,#242c49);color:#e4dfff;font:600 11px var(--font);cursor:pointer;transition:filter .2s ease,transform .2s ease}
+.voice-sample-button:hover:not(:disabled){filter:brightness(1.16);transform:translateY(-1px)}
+.voice-sample-button:disabled{opacity:.58;cursor:wait}
+.voice-sample-status{min-height:30px;margin:7px 2px 0;color:#9faac5;font-size:10px;line-height:1.7}
