@@ -1,4 +1,4 @@
-const CACHE_NAME="voxora-v13";
+const CACHE_NAME="voxora-v14";
 const APP_FILES=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg","./Gemini_Generated_Image_mjmnnkmjmnnkmjmn.jpeg","./about.html","./contact.html","./privacy.html","./terms.html","./disclaimer.html","./guide.html"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)));
