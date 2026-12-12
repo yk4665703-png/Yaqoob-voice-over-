@@ -10,7 +10,7 @@ const previewVoiceButton=document.querySelector("#previewVoiceButton"),voiceSamp
 const voiceSampleCache=new Map();
 let currentSampleUrl=null;
 let voiceBlob=null,musicBlob=null,currentPreviewUrl=null,currentMusicUrl=null,historyItems=[],previewMixToken=0;
-function countWords(value){const words=value.trim().match(/[\p{L}\p{N}]+(?:['’_-][\p{L}\p{N}]+)*/gu);return words?words.length:0}
+function countWords(value){return Array.from(value).length}
 const FREE_WORD_LIMIT=500;
 function updateWordMeter(){const count=countWords(textArea.value);wordCount.textContent=String(count);wordCount.parentElement.classList.toggle("limit-reached",count>=FREE_WORD_LIMIT);wordCount.parentElement.classList.toggle("over-limit",count>FREE_WORD_LIMIT);generateButton.disabled=count>FREE_WORD_LIMIT;return count}
 function setStatus(message,isError=false){generationStatus.textContent=message;generationStatus.classList.toggle("error",isError)}
@@ -80,7 +80,7 @@ musicVolume.addEventListener("change",()=>{if(voiceBlob&&musicBlob)refreshMixedP
 voiceVolume.addEventListener("input",()=>{voiceVolumeValue.textContent=voiceVolume.value+"%"});
 voiceVolume.addEventListener("change",()=>{if(voiceBlob)refreshMixedPreview()});
 musicFile.addEventListener("change",()=>{const file=musicFile.files&&musicFile.files[0];if(!file)return;musicBlob=file;if(currentMusicUrl)URL.revokeObjectURL(currentMusicUrl);currentMusicUrl=URL.createObjectURL(file);musicPlayer.src=currentMusicUrl;musicPlayer.volume=Number(musicVolume.value)/100;musicPlayer.hidden=false;uploadTitle.textContent=file.name;uploadHint.textContent=(file.size/1024/1024).toFixed(1)+" MB · صرف اسی ڈیوائس پر";if(voiceBlob)refreshMixedPreview();else setStatus("Background audio selected. Generate your voice to mix both tracks.");});
-generateButton.addEventListener("click",async()=>{const text=textArea.value.trim();if(!text){setStatus("Please enter your script first.",true);textArea.focus();return}if(countWords(text)>FREE_WORD_LIMIT){setStatus("The free limit is 500 words. Remove some words to generate this voiceover.",true);textArea.focus();return}if(text.length>4000){setStatus("Please keep each script under 4,000 characters.",true);return}
+generateButton.addEventListener("click",async()=>{const text=textArea.value.trim();if(!text){setStatus("Please enter your script first.",true);textArea.focus();return}if(countWords(text)>FREE_WORD_LIMIT){setStatus("The free limit is 500 characters. Remove some words to generate this voiceover.",true);textArea.focus();return}if(text.length>4000){setStatus("Please keep each script under 4,000 characters.",true);return}
  const option=voiceSelect.selectedOptions[0];generateButton.disabled=true;setStatus("Generating your voice…");
  try{const response=await fetch(API_URL+"/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice:voiceSelect.value,style:option.dataset.style||""})});
   if(!response.ok){let message="Voice generation failed. Please try again.";try{const data=await response.json();if(data.error)message=data.error}catch{}throw new Error(message)}
