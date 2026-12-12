@@ -105,3 +105,15 @@
 .voice-sample-button:hover:not(:disabled){filter:brightness(1.16);transform:translateY(-1px)}
 .voice-sample-button:disabled{opacity:.58;cursor:wait}
 .voice-sample-status{min-height:30px;margin:7px 2px 0;color:#9faac5;font-size:10px;line-height:1.7}
+
+ 
+/* English free-word meter: fixed 500-word allowance and live usage count. */
+.text-meta.word-meter{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) auto;align-items:center;gap:12px;padding-top:13px;}
+.word-meter-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;}
+.word-meter-side strong{font-size:17px;line-height:1.2;font-weight:700;color:#e3e7f7;font-variant-numeric:tabular-nums;}
+.word-meter-side span{font-size:8px;line-height:1.4;letter-spacing:1px;font-weight:700;color:#8994b0;}
+.word-meter-divider{width:1px;height:31px;background:#414967;}
+.word-meter-count.limit-reached strong,.word-meter-count.limit-reached span,.word-meter-count.over-limit strong,.word-meter-count.over-limit span{color:#ff6878;}
+.word-meter-count.limit-reached strong,.word-meter-count.over-limit strong{text-shadow:0 0 14px #ff526633;}
+.text-meta.word-meter .text-button{white-space:nowrap;}
+@media(max-width:420px){.text-meta.word-meter{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:8px}.text-meta.word-meter .text-button{grid-column:1/-1;justify-self:end;padding-top:2px}}
